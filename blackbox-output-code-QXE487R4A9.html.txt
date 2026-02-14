@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Cat Valentine 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffb3ba, #ffffff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .text {
+            font-size: 1.2rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+        .small-text {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        input {
+            padding: 10px;
+            border: 2px solid #ffb3ba;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #ffb3ba;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #ff8fa3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .game-area {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            cursor: pointer;
+            animation: pop 0.5s ease;
+            transition: all 0.3s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkle 0.5s ease;
+        }
+        @keyframes sparkle {
+            0% { opacity: 1; transform: scale(0); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+            margin: 0 auto;
+        }
+        .card h1 {
+            color: #d63384;
+            font-size: 1.5rem;
+        }
+        .card p {
+            color: #333;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        .hidden {
+            display: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="pin-page">
+        <div class="emoji" id="cat-emoji">🐱</div>
+        <div class="text">Masukin PIN dulu 😼</div>
+        <input type="password" id="pin-input" placeholder="181025">
+        <div class="small-text">clue: tanggal jadian kita 🤍</div>
+        <button id="open-btn">Buka</button>
+    </div>
+
+    <div class="container hidden" id="question1">
+        <div class="emoji" id="q1-emoji">😺</div>
+        <div class="text">kamu sayang ga sama aku?</div>
+        <button id="q1-no">No</button>
+        <button id="q1-yes" disabled>Yes</button>
+        <div class="small-text" id="q1-small-text"></div>
+    </div>
+
+    <div class="container hidden" id="question2">
+        <div class="emoji" id="q2-emoji">😺</div>
+        <div class="text">kamu bakal tetap pilih aku kan?</div>
+        <button id="q2-no">No</button>
+        <button id="q2-yes" disabled>Yes</button>
+        <div class="small-text" id="q2-small-text"></div>
+    </div>
+
+    <div class="container hidden" id="game-page">
+        <div class="emoji" id="game-emoji">😺</div>
+        <div class="text">Tangkap 5 hati dulu yaaa 💖</div>
+        <div class="text" id="score">Score: 0</div>
+        <div class="game-area" id="game-area"></div>
+    </div>
+
+    <div class="container hidden" id="card-page">
+        <div class="emoji">😽</div>
+        <div class="card">
+            <h1>Happy Valentine 🤍</h1>
+            <p>Happy Valentine, sayangku 🤍<br><br>
+            Kadang aku masih nggak nyangka,<br>
+            di antara sebanyak itu orang di dunia, aku bisa ketemu kamu, dan kamu milih aku juga.<br><br>
+            Aku mungkin nggak selalu pandai ngomong manis, nggak selalu bisa jadi yang paling sempurna.<br><br>
+            Makasih ya udah sabar sama aku, makasih udah nerima semua sisi aku, yang kadang overthinking, yang kadang ngeselin, yang kadang cuma pengen diperhatiin terus.<br><br>
+            Kamu itu rumah, bukan cuma tempat buat senang-senang,<br>
+            tapi tempat aku bisa jadi diri sendiri tanpa takut dihakimi.<br><br>
+            Aku suka cara kamu ketawa, aku suka cara kamu ngomel tapi tetap peduli, aku suka cara kamu bikin aku ngerasa aman, bahkan di hari-hari yang paling capek sekalipun.<br><br>
+            Aku nggak peduli dunia bilang apa tentang kita, yang aku tau, aku nyaman.<br><br>
+            Kalau nanti hidup nggak selalu mudah, aku nggak janji semuanya bakal sempurna.<br><br>
+            Happy Valentine, sayangku 🤍<br>
+            Terima kasih udah jadi alasan aku senyum setiap hari. 💖</p>
+        </div>
+    </div>
+
+    <script>
+        // PIN Page
+        const pinInput = document.getElementById('pin-input');
+        const openBtn = document.getElementById('open-btn');
+        const catEmoji = document.getElementById('cat-emoji');
+        const pinPage = document.getElementById('pin-page');
+        const question1 = document.getElementById('question1');
+
+        openBtn.addEventListener('click', () => {
+            if (pinInput.value === '181025') {
+                catEmoji.textContent = '😺';
+                setTimeout(() => {
+                    pinPage.classList.add('hidden');
+                    question1.classList.remove('hidden');
+                    question1.classList.add('fade-in');
+                }, 500);
+            } else {
+                catEmoji.textContent = '😿';
+                setTimeout(() => catEmoji.textContent = '😾', 500);
+            }
+        });
+
+        // Question 1
+        const q1No = document.getElementById('q1-no');
+        const q1Yes = document.getElementById('q1-yes');
+        const q1Emoji = document.getElementById('q1-emoji');
+        const q1SmallText = document.getElementById('q1-small-text');
+        const question2 = document.getElementById('question2');
+
+        q1No.addEventListener('click', () => {
+            q1Emoji.textContent = '😾';
+            q1SmallText.textContent = 'oh gitu';
+            q1Yes.disabled = false;
+        });
+
+        q1Yes.addEventListener('click', () => {
+            q1Emoji.textContent = '😺';
+            q1SmallText.textContent = 'yey';
+            setTimeout(() => {
+                question1.classList.add('hidden');
+                question2.classList.remove('hidden');
+                question2.classList.add('fade-in');
+            }, 500);
+        });
+
+        // Question 2
+        const q2No = document.getElementById('q2-no');
+        const q2Yes = document.getElementById('q2-yes');
+        const q2Emoji = document.getElementById('q2-emoji');
+        const q2SmallText = document.getElementById('q2-small-text');
+        const gamePage = document.getElementById('game-page');
+
+        q2No.addEventListener('click', () => {
+            q2Emoji.textContent = '😾';
+            q2SmallText.textContent = 'oh gitu juga 😒';
+            q2Yes.disabled = false;
+        });
+
+        q2Yes.addEventListener('click', () => {
+            q2Emoji.textContent = '😺';
+            q2SmallText.textContent = 'yey aku tau kok 🤍';
+            setTimeout(() => {
+                question2.classList.add('hidden');
+                gamePage.classList.remove('hidden');
+                gamePage.classList.add('fade-in');
+                startGame();
+            }, 500);
+        });
+
+        // Game
+        const gameArea = document.getElementById('game-area');
+        const gameEmoji = document.getElementById('game-emoji');
+        const scoreDisplay = document.getElementById('score');
+        const cardPage = document.getElementById('card-page');
+        let score = 0;
+        let gameInterval;
+
+        function startGame() {
+            gameInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💖';
+                heart.style.left = Math.random() * (gameArea.clientWidth - 50) + 'px';
+                heart.style.top = Math.random() * (gameArea.clientHeight - 50) + 'px';
+                gameArea.appendChild(heart);
+
+                heart.addEventListener('click', () => {
+                    score++;
+                    scoreDisplay.textContent = `Score: ${score}`;
+                    heart.remove();
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = '✨';
+                    sparkle.style.left = heart.style.left;
+                    sparkle.style.top = heart.style.top;
+                    gameArea.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 500);
+                    gameEmoji.textContent = '😻';
+                    setTimeout(() => gameEmoji.textContent = '😺', 500);
+                    if (score >= 5) {
+                        clearInterval(gameInterval);
+                        document.querySelectorAll('.heart').forEach(h => h.remove());
+                        gameEmoji.textContent = '😽';
+                        gameEmoji.style.animation = 'bounce 0.5s ease';
+                        setTimeout(() => {
+                            gamePage.classList.add('hidden');
+                            cardPage.classList.remove('hidden');
+                            cardPage.classList.add('fade-in');
+                        }, 1000);
+                    }
+                });
+
+                setTimeout(() => {
+                    if (heart.parentNode) heart.remove();
+                }, 1500);
+            }, 700);
+        }
+    </script>
+</body>
+</html>
